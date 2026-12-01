@@ -1,0 +1,106 @@
+/* ===== Section reveal ===== */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ===== Hero ===== */
+.hero-copy > * { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-copy > *:nth-child(2) { animation-delay: .12s; }
+.countdown { animation: pop-in .7s .25s cubic-bezier(.2, .9, .3, 1.3) both; }
+.orn { animation: swing 5s ease-in-out infinite; }
+.orn--2 { animation-duration: 6.2s; animation-delay: -1.4s; }
+.orn--3 { animation-duration: 5.6s; animation-delay: -3s; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, 10px) scale(.92); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+
+/* ===== Gift idle ===== */
+.gift-box { animation: wiggle 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.gift-glow { animation: glow 2.8s ease-in-out infinite; }
+.gift:active .gift-box { transform: scale(.96); }
+@keyframes wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-4deg); } 78% { transform: rotate(4deg); }
+  82% { transform: rotate(-3deg); } 86% { transform: rotate(2deg); } 90% { transform: rotate(0); }
+}
+@keyframes glow { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* waiting for the server to hand out a code */
+.gift-wrap.is-waiting .gift-box { animation: jiggle .5s ease-in-out infinite; }
+@keyframes jiggle { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
+/* ===== Unwrap sequence (≈ 0.9 s, then ticket rises) ===== */
+.is-opening .gift-box { animation: none; }
+.is-opening .gift-glow { animation: flash .9s ease-out forwards; }
+.is-opening .bow-l { animation: untie-l .45s cubic-bezier(.5, 0, .7, .4) forwards; }
+.is-opening .bow-r { animation: untie-r .45s cubic-bezier(.5, 0, .7, .4) forwards; }
+.is-opening .bow-knot { animation: fade-out .25s .15s forwards; }
+.is-opening .gift-lid .rib-v { animation: rib-off .3s .3s ease-in forwards; transform-origin: 50% 0; }
+.is-opening .gift-body .rib-v { animation: rib-off .35s .32s ease-in forwards; transform-origin: 50% 0; }
+.is-opening .gift-lid { animation: lid-pop .55s .45s cubic-bezier(.3, .6, .4, 1) forwards; }
+.is-opening .spark { animation: spark .8s calc(.5s + var(--d, 0ms)) cubic-bezier(.2, .8, .3, 1) forwards; }
+.is-opening .gift-cta, .is-opening .gift-hint { animation: fade-out .3s forwards; }
+.gift-wrap.is-leaving .gift-body { animation: box-drop .6s ease-in forwards; }
+.gift-wrap.is-leaving .gift-glow { opacity: 0; }
+
+@keyframes untie-l { 0% { transform: none; } 30% { transform: rotate(14deg) scale(1.08); } 100% { transform: translate(-46px, 26px) rotate(-70deg) scale(.6); opacity: 0; } }
+@keyframes untie-r { 0% { transform: none; } 30% { transform: rotate(-14deg) scale(1.08); } 100% { transform: translate(46px, 26px) rotate(70deg) scale(.6); opacity: 0; } }
+@keyframes rib-off { to { transform: scaleY(0); opacity: 0; } }
+@keyframes lid-pop {
+  0% { transform: none; }
+  35% { transform: translateY(-58px) rotate(-10deg); }
+  100% { transform: translate(-70px, -40px) rotate(-38deg); opacity: 0; }
+}
+@keyframes spark { 0% { opacity: 0; transform: translate(0, 0) scale(.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(90deg); } }
+@keyframes flash { 0% { opacity: .6; } 55% { opacity: 1; transform: scale(1.35); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes box-drop { to { transform: translateY(70px) scale(.9); opacity: 0; } }
+
+.ticket-rise { animation: ticket-rise 1s cubic-bezier(.2, .85, .25, 1.05) both; }
+@keyframes ticket-rise {
+  0% { opacity: 0; transform: translateY(90px) scale(.55); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.actions-rise { animation: rise .6s .7s both; }
+
+.code-box.is-revealed .code { animation: code-pop .5s cubic-bezier(.2, .9, .3, 1.4); }
+@keyframes code-pop { 0% { transform: scale(.85); } 100% { transform: none; } }
+
+/* ===== Stamp ===== */
+.stamp-in { animation: stamp .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(2.2); }
+  100% { opacity: 1; transform: translate(-50%, -50%) rotate(-14deg) scale(1); }
+}
+
+/* ===== Full-screen view: always-moving elements so a screenshot looks different ===== */
+.fs { animation: fade-in .25s ease-out; }
+.fs-card { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
+.fs-sheen { animation: sheen 2.6s linear infinite; }
+.live-dot { animation: pulse 1s ease-in-out infinite; }
+@keyframes sheen { from { left: -60%; } to { left: 120%; } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== Modal + result ===== */
+.modal-back { animation: fade-in .2s ease-out; }
+.modal { animation: sheet-up .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+
+.result { animation: fade-in .2s ease-out; }
+.result-mark { animation: pop-mark .5s cubic-bezier(.2, .9, .3, 1.4) both; }
+.result-mark path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .45s .2s ease-out forwards; }
+@keyframes pop-mark { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ===== Reduced motion: no movement, just instant state changes ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .fs-sheen { display: none; }
+  .result-mark path { stroke-dashoffset: 0; }
+}
