@@ -63,8 +63,8 @@ const CONFIG = {
 
   footerNote: { zh: "祝你聖誕快樂", en: "Merry Christmas!" },
 
-  // Credit line in the footer. Set name to "" to hide it.
-  credit: { name: "Blaiirytale", link: "" },
+  // Credit line in the footer. Set name to "" to hide it; instagram is optional ("" to hide).
+  credit: { name: "Twinter Labs", link: "https://twinterlabs.com", instagram: "twinterlabs" },
 
   // Optional: full public URL used by the Share button. "" = current page address.
   siteUrl: "",

@@ -38,10 +38,10 @@ name: { zh: "小鹿咖啡", en: "Little Deer Café" },
 - **Promo end** (`promoEndISO`): when the countdown and coupon end. Keep `+08:00` (Taiwan time).
 - **Specials** (`specials`): photo, name, price, and a small ribbon `tag` (set it to `null` for no ribbon).
 - **Coupon** (`coupon`): title, offer, terms, and the coupon mode (see section 3).
-- **Footer** (`footerNote`, `credit`): set `credit.name` to `""` to hide the "Website by" line.
+- **Footer** (`footerNote`, `credit`): the credit reads "Website by Twinter Labs · @twinterlabs". Set `credit.name` to `""` to hide it, or `credit.instagram` to `""` to hide only the handle.
 - **Music** (`music`): optional file path. It never autoplays; a small ♪ button appears instead.
 
-**Link previews (important):** LINE, Facebook and IG don't read `config.js`. For each shop, edit the 6 `og:` lines near the top of `index.html` (shop name, title, description and URL), along with `<title>`. `og:image` must be a full `https://…` URL.
+**Link previews (important):** LINE, Facebook and IG don't read `config.js`. For each shop, edit the `og:` and `twitter:` lines near the top of `index.html` (shop name, title, description, image alt and URL), along with `<title>` and `description`. `og:image` must be a full `https://…` URL.
 
 Language: the page opens in `defaultLang`. Visitors can switch with the 中 / EN button, and the page remembers their choice. You can also link straight to English with `…/xmas-promo/?lang=en`.
 

@@ -493,7 +493,12 @@
       credit = h('p', { class: 'credit' }, [
         h('span', { text: function () { return ui('websiteBy') + ' '; } }),
         has(cr.link) ? h('a', { text: function () { return tr(cr.name); }, attrs: { href: cr.link, target: '_blank', rel: 'noopener' } })
-          : h('span', { text: function () { return tr(cr.name); } })
+          : h('span', { text: function () { return tr(cr.name); } }),
+        has(cr.instagram) ? h('span', { class: 'credit-sep', text: ' · ', attrs: { 'aria-hidden': 'true' } }) : null,
+        has(cr.instagram) ? h('a', {
+          text: '@' + String(cr.instagram).replace(/^@/, ''),
+          attrs: { href: 'https://instagram.com/' + encodeURIComponent(String(cr.instagram).replace(/^@/, '')), target: '_blank', rel: 'noopener' }
+        }) : null
       ]);
     }
     return h('footer', { class: 'footer' }, [

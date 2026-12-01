@@ -279,6 +279,7 @@ html[lang="en"] .hero-title { letter-spacing: 0; }
 /* ===================== Share ===================== */
 .sec--share { padding-top: 20px; text-align: center; }
 .share-fallback { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.share-fallback .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
 
 /* ===================== Footer ===================== */
 .footer { position: relative; padding: 28px var(--gutter) calc(40px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--line); }
